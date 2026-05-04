@@ -1,5 +1,5 @@
-import ValidationType from "../errorsCatch/errorType";
-import ValidationDefinite from "../errorsCatch/errorUndefined";
+import ValidationType from "../errorsCatch/errorType.js";
+import ValidationDefinite from "../errorsCatch/errorUndefined.js";
 import Materia from "./materia.js";
 
 export default class Calificacion {
@@ -15,6 +15,4 @@ export default class Calificacion {
         this.nota = nota;
         this.fecha = fecha;
     }
-    
-
 }

@@ -1,5 +1,5 @@
-import ValidationDefinite from "../errorsCatch/errorUndefined.js";
 import ValidationType from "../errorsCatch/errorType.js";
+import ValidationDefinite from "../errorsCatch/errorUndefined.js";
 
 export default  class Profesor{
     constructor({nombre,apellido,legajo}){
