@@ -1,33 +1,32 @@
 import Alumno from "../domain/alumno.js";
 import ValidationInstace from "../errorsCatch/errorInstace.js";
 import alumnosStatic from "../staticDB/alumnoStatic.js";
+import { getCliente } from "../dataBase/connectionDB.js";
+
+const AlumnoShecma = getCliente().db("PracticaDesarrollo").collection("Alumno")
 
 class AlumnoRepository {
     constructor(){
-        this.alumnos = alumnosStatic;
-        this.nextId = 1;
-    }
-    findAll(){
-        
-        return this.alumnos;
+        this.alumnos  = AlumnoShecma
     }
 
-    save(alumno){
-        this.validarAlumno(alumno)
+    async findAll(){
+        const alumnos = await this.alumnos.find().toArray()
+       
+        return alumnos
+    }
 
-        
+    async save(alumno){
+        const alumnoSave = await this.alumnos.insertOne(alumno)
+        console.log(alumnoSave)
+        return alumnoSave
 
     }
 
-    validarAlumno(alumno){
-        if(!(alumno instanceof Alumno)){
-            throw new ValidationInstace();
-        }
-    }
-    legajoDisponible(legajo){
-        let  encontrado =  this.alumnos.find((alumno) => alumno.legajo == legajo)
-        console.log(encontrado)
-        return encontrado;
+    async alumnoLegajo(legajo){
+        const alumnoEncontrado = await this.alumnos.findOne({legajo: legajo}) 
+
+        return alumnoEncontrado
     }
 
 }

@@ -4,7 +4,7 @@ import ValidationDefinite from "../errorsCatch/errorUndefined.js";
 
 export default class Alumno {
     
-    constructor({nombre,apellido,legajo}){
+    constructor({nombre,apellido,legajo, carrera}){
 
         if(!nombre || !apellido || !legajo ){
             throw new ValidationDefinite();
@@ -15,6 +15,7 @@ export default class Alumno {
         this.nombre= nombre;
         this.apellido= apellido;
         this.legajo = legajo;
-        this.calificaciones = [];
+        this.materia = [];
+        this.carrera = carrera;
     }
 }

@@ -1,11 +1,6 @@
 import Alumno from "../domain/alumno.js";
 import AlumnoRepository from "../repositories/alumnoRepository.js";
-import {number, z} from "zod"
-const ALUMNOSCHEMA = z.object({
-            nombre:z.string(),
-            apellido:z.string(),
-            legajo:number()
-        }) 
+
 
 class AlumnoService {
     constructor(alumnoRepository = new AlumnoRepository){
@@ -13,30 +8,24 @@ class AlumnoService {
     }
     
 
-    findAll (){
-
+    findAll(){
         return  this.alumnoRepository.findAll()
     }
 
-    create(datosAlumno){
+    save(datosAlumno){
         this.validarLegajoDisponible(datosAlumno.legajo)
         const alumno =  new Alumno({
             nombre:datosAlumno.nombre,
             apellido:datosAlumno.apellido,
-            legajo:datosAlumno.legajo
+            legajo:datosAlumno.legajo,
+            carrera:datosAlumno.carrera
         })
-
+        
         return this.alumnoRepository.save(alumno)
     }
 
-    validarAlumno(datosAlumno){
-      
-    
-        return datosAlumno
-
-    }
-    validarLegajoDisponible(legajo){
-     const legajoFind = this.alumnoRepository.legajoDisponible(legajo)
+    async validarLegajoDisponible(legajo){
+     const legajoFind =  await this.alumnoRepository.alumnoLegajo(legajo)
       if(legajoFind !== undefined){
             throw new Error("Este legajo ya se encuentra en la base de datos :v");
         }

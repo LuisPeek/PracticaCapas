@@ -3,7 +3,8 @@ import { z } from "zod"
 const ALUMNOSCHEMA = z.object({
             nombre:z.string(),
             apellido:z.string(),
-            legajo:z.number()
+            legajo:z.number(),
+            carrera: z.string()
         }) 
 
 class AlumnoController{
@@ -14,13 +15,13 @@ class AlumnoController{
     findAll =  async (req, res) =>{
         try {
             
-            const  resultados =  this.alumnoService.findAll()
+            const  resultados =  await this.alumnoService.findAll()
              res.status(200).json({
                  status:"sucess",
                  data: resultados
              })
         } catch (error) {
-            
+            res.status(500)
         }
     }
 
@@ -33,17 +34,17 @@ class AlumnoController{
             res.status(400)
             res.json(result.error.issues)
             }
-
-            const alumnoCreadoGuardado = this.alumnoService.validarAlumno(body)
-
-
-
+            const alumnoCreadoGuardado = await this.alumnoService.save(body)
+       
             res.status(201).json({
                 status:"success",
                 data: alumnoCreadoGuardado
             })
         } catch (error) {
-           return error
+           res.status(500).json({
+            status:"Error",
+            data: error
+           })
         }
     }
 
